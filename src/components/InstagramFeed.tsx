@@ -1,42 +1,13 @@
 import { motion } from "motion/react"
-import { ArrowRight, ImageIcon, GraduationCap, Sparkles, Camera, Rocket, Heart, Mic, type LucideIcon } from "lucide-react"
+import { ArrowRight, Copy, Play } from "lucide-react"
 import { FaInstagram } from "react-icons/fa"
 import { useTranslation } from "../i18n/useTranslation"
 import Container from "./Container"
 import Heading from "./Heading"
-
-/**
- * INSTAGRAM FEED SECTION
- *
- * The placeholder tiles below link to the @rydn.ca Instagram profile. To go live:
- *
- *   OPTION A: Quick (5 minutes, recommended):
- *     1. Sign up free at https://lightwidget.com
- *     2. Connect your @rydn.ca Instagram account
- *     3. Copy the iframe embed code they give you
- *     4. Replace the <PlaceholderGrid /> below with their <iframe>
- *
- *   OPTION B: Manual screenshots:
- *     Replace each `caption` and `gradient` in TILES with a real
- *     {imageUrl, alt, postUrl} object and render <img> instead of the gradient.
- *
- *   OPTION C: Leave as-is:
- *     Tiles look intentional and link to your IG. Refresh whenever.
- */
+import { INSTAGRAM_POSTS } from "../data/instagram"
 
 const IG_HANDLE = "rydn.ca"
 const IG_URL = "https://instagram.com/rydn.ca"
-
-type Tile = { caption: string; gradient: string; Icon: LucideIcon }
-
-const TILES: Tile[] = [
-  { caption: "Workshop highlight", gradient: "from-rose-400 via-pink-500 to-fuchsia-600", Icon: GraduationCap },
-  { caption: "Advisor spotlight", gradient: "from-sky-400 via-indigo-500 to-violet-600", Icon: Sparkles },
-  { caption: "Behind the scenes", gradient: "from-amber-400 via-orange-500 to-red-500", Icon: Camera },
-  { caption: "Student win", gradient: "from-emerald-400 via-teal-500 to-cyan-600", Icon: Rocket },
-  { caption: "Community moment", gradient: "from-violet-400 via-purple-500 to-pink-500", Icon: Heart },
-  { caption: "Latest event", gradient: "from-slate-700 via-slate-900 to-indigo-900", Icon: Mic },
-]
 
 export default function InstagramFeed() {
   const { t } = useTranslation()
@@ -62,37 +33,48 @@ export default function InstagramFeed() {
           </a>
         </div>
 
-        {/* Placeholder grid, see the comment block at the top of this file
-            for instructions to replace these with real Instagram embeds. */}
+        {/* Real posts from @rydn.ca, images stored locally in src/assets/images/instagram/ */}
         <div className="mt-10 grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-          {TILES.map((tile, i) => (
+          {INSTAGRAM_POSTS.map((post, i) => (
             <motion.a
-              key={i}
-              href={IG_URL}
+              key={post.id}
+              href={post.permalink}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={post.title}
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
               viewport={{ once: true }}
               whileHover={{ y: -4 }}
-              className={`group relative aspect-square overflow-hidden rounded-2xl bg-gradient-to-br ${tile.gradient} shadow-md hover:shadow-2xl transition-shadow`}
+              className="group relative aspect-square overflow-hidden rounded-2xl shadow-md hover:shadow-2xl transition-shadow"
             >
-              <div className="absolute inset-0 grain opacity-15" />
-              <div className="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
+              <img
+                src={post.image}
+                alt={post.title}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
 
-              <div className="relative h-full flex flex-col justify-between p-5 text-white">
-                <div className="flex items-center justify-between">
-                  <tile.Icon size={30} strokeWidth={1.75} className="drop-shadow" aria-hidden />
-                  <ImageIcon size={14} className="opacity-30" aria-hidden />
-                </div>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider opacity-90">{tile.caption}</p>
-                  <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold opacity-75 group-hover:opacity-100 group-hover:gap-1.5 transition-all">
-                    <FaInstagram className="h-3 w-3" />
-                    @{IG_HANDLE}
-                  </p>
-                </div>
+              {post.mediaType !== "IMAGE" && (
+                <span
+                  className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white"
+                  aria-hidden
+                >
+                  {post.mediaType === "VIDEO" ? (
+                    <Play size={14} className="ml-0.5" />
+                  ) : (
+                    <Copy size={14} />
+                  )}
+                </span>
+              )}
+
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent px-4 pb-4 pt-10">
+                <p className="text-sm font-semibold leading-snug text-white line-clamp-2">{post.title}</p>
+                <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-white/80 group-hover:text-white transition-colors">
+                  <FaInstagram className="h-3 w-3" />
+                  @{IG_HANDLE}
+                </p>
               </div>
             </motion.a>
           ))}
