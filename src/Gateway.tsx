@@ -12,7 +12,7 @@
  * Four paths:
  *   RooZ Youth    → /youth    (free nonprofit, Canadian students, red+white)
  *   RooZ Med      → /med      (paid service, Italian med/dent/vet, green/white/red)
- *   RooZ Academy  → /academy  (courses & training, coming soon, amber)
+ *   RooZ Academy  → /academy  (private academy, mathematics and science, amber)
  *   RooZ France   → /france   (French youth association, in formation, blue)
  */
 import { Link, useNavigate } from "react-router-dom"
@@ -371,13 +371,13 @@ export default function Gateway() {
             to="/academy"
             flag={<AcademyBadge />}
             name="RooZ Academy"
-            tagline="Courses · Skills · Growth"
-            description="Practical courses and training programs from the RooZ team, built from what we've learned advising students. Programs are in development; enrolment isn't open yet."
+            tagline="Mathematics · Science · Classrooms"
+            description="A private academy for mathematics and science: small classrooms, original resources, and programs from middle school to university preparation."
             cta="Explore RooZ Academy"
             glowClass="bg-amber-500/40"
             ctaClass="bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-900 hover:from-amber-500 hover:to-orange-600"
             stripeClass="bg-amber-500"
-            chip="Coming soon"
+            chip="Welcome to the new academic year!"
             chipClass="bg-amber-500/20 text-amber-100 ring-1 ring-amber-400/40"
             washClass="bg-amber-500/[0.06]"
           />

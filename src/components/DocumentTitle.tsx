@@ -24,9 +24,9 @@ const META = {
     image: `${SITE_URL}/og-card-med.jpg`,
   },
   academy: {
-    title: "RooZ Academy: Courses & Training | Coming Soon",
+    title: "RooZ Academy: Private Academy for Mathematics and Science",
     description:
-      "RooZ Academy is the education and training arm of RooZ, practical courses and training programs built from what we have learned advising students.",
+      "RooZ Academy is a private academy in Toronto teaching mathematics, calculus, biology, chemistry, and physics in small live classrooms, now registering interest for its first classrooms.",
     image: `${SITE_URL}/og-card.jpg`,
   },
   france: {
