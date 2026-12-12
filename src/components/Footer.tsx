@@ -133,12 +133,11 @@ export default function Footer() {
             </>
           ) : isAcademy ? (
             <>
-              {/* Academy only has the coming-soon page so far, plain text,
-                  not links, so nothing here can 404. */}
+              {/* Academy footer: real program links into the academy page. */}
               <div className="lg:col-span-2">
                 <h2 className="text-sm font-bold uppercase tracking-wider text-rydn-gold">RooZ Academy</h2>
                 <ul className="mt-4 space-y-3 text-slate-300">
-                  <li><Link to="/" className="hover:text-amber-700 dark:hover:text-amber-400 transition">About RooZ Academy</Link></li>
+                  <li><Link to="/academy" className="hover:text-amber-700 dark:hover:text-amber-400 transition">About RooZ Academy</Link></li>
                   <li>
                     <a href="mailto:info@rydn.ca?subject=RooZ Academy: I'm interested" className="hover:text-amber-700 dark:hover:text-amber-400 transition">
                       Get in touch
@@ -148,11 +147,12 @@ export default function Footer() {
               </div>
 
               <div className="lg:col-span-2">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-rydn-gold">Coming soon</h2>
+                <h2 className="text-sm font-bold uppercase tracking-wider text-rydn-gold">Programs</h2>
                 <ul className="mt-4 space-y-3 text-slate-300">
-                  <li>Courses</li>
-                  <li>Training programs</li>
-                  <li>Workshops</li>
+                  <li><Link to="/academy" className="hover:text-amber-700 dark:hover:text-amber-400 transition">Middle School</Link></li>
+                  <li><Link to="/academy" className="hover:text-amber-700 dark:hover:text-amber-400 transition">High School</Link></li>
+                  <li><Link to="/academy" className="hover:text-amber-700 dark:hover:text-amber-400 transition">IB and AP</Link></li>
+                  <li><Link to="/academy" className="hover:text-amber-700 dark:hover:text-amber-400 transition">University Preparation</Link></li>
                 </ul>
               </div>
             </>

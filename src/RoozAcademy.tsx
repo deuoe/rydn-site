@@ -306,7 +306,7 @@ export default function RoozAcademy() {
             >
               <span className="inline-flex items-center gap-2 rounded-full border border-rydn-gold/40 bg-rydn-gold/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-rydn-gold-light">
                 <GraduationCap size={15} aria-hidden />
-                Now registering interest for the first classrooms
+                Welcome to the new academic year!
               </span>
               <p className="mt-8 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-rydn-gold-light">
                 RooZ Academy · A RooZ institution
