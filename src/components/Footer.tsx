@@ -39,7 +39,7 @@ export default function Footer() {
     isMed
       ? "RooZ Med helps students get into English-taught medicine, dentistry, and pharmacy programs in Italy, with IMAT preparation, 1-on-1 tutoring, and admissions consulting."
       : isAcademy
-        ? "RooZ Academy is RooZ's education and training division, practical courses and training programs, built from what we've learned advising students. Programs are in development."
+        ? "RooZ Academy is a private academy for mathematics and science, with small classrooms, original learning resources, and programs from middle school to university preparation."
         : isFrance
           ? "RooZ France est le foyer français de l'écosystème RooZ, une association de jeunesse en cours de création, qui apporte les programmes RooZ et les échanges européens en France."
           : "A Canadian nonprofit connecting students with advisors who can guide them through academics, career paths, and life decisions, for free."
@@ -274,9 +274,9 @@ export default function Footer() {
             </div>
           ) : isAcademy ? (
             <div className="text-sm text-slate-400 leading-relaxed">
-              <p>RooZ Academy · Courses &amp; Training</p>
+              <p>RooZ Academy · Mathematics and Science</p>
               <p className="mt-0.5 text-xs">
-                Education &amp; training programs, in development · © {new Date().getFullYear()} RooZ Academy
+                A private academy for mathematics and science · © {new Date().getFullYear()} RooZ Academy
               </p>
             </div>
           ) : isFrance ? (
