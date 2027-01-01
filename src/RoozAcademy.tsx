@@ -2,8 +2,19 @@
  * RooZ Academy, the private academy institution of RooZ.
  *
  * The page presents the academy the way a school presents itself: a crest
- * and hero, an about statement, programs by level, subjects, how the
- * classrooms run, publications, admissions, and questions families ask.
+ * and hero, an about statement, a curriculum selector where each family
+ * chooses where their child studies and sees only that panel, programs by
+ * level, subjects, how the classrooms run, publications, admissions, and
+ * questions families ask. Entrance exams fold into the panel they belong
+ * to, so no parent reads three curricula that are not theirs.
+
+ * Curriculum scope, confirmed by Sam on Jan 1, 2027: he has personally
+ * taught the Ontario, Alberta, and British Columbia curricula, UK GCSE
+ * and A level, and European and IB courses. United States support runs
+ * through a US based tutor network, so that card registers interest
+ * rather than naming faculty. IMAT is the flagship exam track, taught
+ * from lived experience. UCAT and MCAT are specialist tracks registering
+ * interest, with no score guarantees and no invented results.
  *
  * Honest framing throughout: the academy is registering interest for its
  * first classrooms, so there are no dates, prices, campus claims, or
@@ -11,6 +22,7 @@
  * the rhythm, not a live schedule. Interest is captured by email through
  * EmailCaptureForm.
  */
+import { useState } from "react"
 import { Link as RouterLink } from "react-router-dom"
 import { motion } from "motion/react"
 import {
@@ -74,6 +86,84 @@ const PRINCIPLES = [
   },
 ]
 
+type CurriculumId = "canada" | "united-states" | "united-kingdom" | "ib-europe"
+
+const CURRICULUM_PANELS: {
+  id: CurriculumId
+  tab: string
+  eyebrow: string
+  title: string
+  body: string
+  points: string[]
+  exams: string
+  cta: string
+}[] = [
+  {
+    id: "canada",
+    tab: "Canada",
+    eyebrow: "Canada",
+    title: "Canadian curricula, taught course by course.",
+    body: "The Ontario, Alberta, and British Columbia curricula are taught directly at the academy, with other provinces available on request. Provincial courses differ in name, order, and emphasis, so teaching follows the exact course on the student's timetable, from Grade 6 through college and university.",
+    points: [
+      "Ontario, Alberta, and British Columbia taught directly, other provinces on request",
+      "Grades 6 to 12, plus college and university courses",
+      "Homework support, assessment and test preparation, and ongoing course support",
+      "Mathematics, calculus, biology, chemistry, and physics",
+    ],
+    exams:
+      "Assessment and test preparation is built into every program, with marked practice before major school tests and final assessments.",
+    cta: "Register interest, Canada",
+  },
+  {
+    id: "united-states",
+    tab: "United States",
+    eyebrow: "United States",
+    title: "US courses and tests, matched to the student.",
+    body: "Support for US high school and college courses, AP subjects, and the SAT and ACT runs through our network of US based tutors. Register interest and we will match the student with a tutor who teaches their course and their test.",
+    points: [
+      "AP mathematics and science subjects",
+      "SAT and ACT preparation",
+      "High school and college course support",
+      "Homework support and ongoing course support between classes",
+    ],
+    exams:
+      "MCAT preparation for North American medical schools is a specialist track at the academy, currently registering interest, built around the science sections, critical reasoning, and full length practice under timed conditions.",
+    cta: "Register interest, United States",
+  },
+  {
+    id: "united-kingdom",
+    tab: "United Kingdom",
+    eyebrow: "United Kingdom",
+    title: "GCSE and A level, subject by subject.",
+    body: "GCSE and A level mathematics and science, taught to the specification the student is entered for, with past paper practice and marking that shows exactly where marks are won and lost before the real sitting. Entrance preparation is available for students applying to selective schools and sixth forms.",
+    points: [
+      "GCSE mathematics, biology, chemistry, and physics",
+      "A level mathematics and sciences",
+      "Entrance preparation for selective schools and sixth forms",
+      "Homework support and assessment preparation through the school year",
+    ],
+    exams:
+      "UCAT preparation for UK medicine and dentistry is a specialist track at the academy, currently registering interest, covering the aptitude sections, timed question practice, and the situational judgement test.",
+    cta: "Register interest, United Kingdom",
+  },
+  {
+    id: "ib-europe",
+    tab: "IB and Europe",
+    eyebrow: "IB and Europe",
+    title: "IB and European pathways, including medicine.",
+    body: "IB Middle Years and Diploma Programme mathematics and science, taught syllabus topic by topic, plus preparation for European university entrance. For students aiming at medicine in Europe, the academy teaches the entrance route it knows from the inside.",
+    points: [
+      "IB MYP and Diploma Programme mathematics and science",
+      "European university entrance preparation",
+      "Medicine pathways, including the IMAT for Italy",
+      "Timed practice under exam conditions, with feedback on every paper",
+    ],
+    exams:
+      "IMAT is our flagship exam track: the entrance exam for English taught medicine programs in Italy, taught from lived experience of the application, the exam, and the ranking, with subject teaching, timed practice, and strategy for the test day itself.",
+    cta: "Register interest, IB and Europe",
+  },
+]
+
 const PROGRAMS = [
   {
     Icon: School,
@@ -83,8 +173,8 @@ const PROGRAMS = [
     subjects: ["Mathematics", "Science"],
     gets: [
       "Weekly live classroom in maths and science",
+      "Homework support between classes",
       "Academy booklet for every unit",
-      "Short practice sets between classes",
       "Progress updates for families",
     ],
   },
@@ -96,8 +186,8 @@ const PROGRAMS = [
     subjects: ["Mathematics", "Calculus", "Biology", "Chemistry", "Physics"],
     gets: [
       "Subject classrooms matched to the school course",
-      "Unit booklets and worked examples",
-      "Regular assessments with feedback",
+      "Homework support and ongoing course support",
+      "Assessment and test preparation with feedback",
       "Exam preparation before major tests",
     ],
   },
@@ -121,14 +211,14 @@ const PROGRAMS = [
   {
     Icon: Landmark,
     level: "After Grade 12",
-    title: "University Preparation",
-    who: "For students heading into science, engineering, or health programs who want the first year to feel familiar.",
+    title: "College and University Preparation",
+    who: "For students heading into college or university science, engineering, or health programs, and for students already there who want support in their current courses.",
     subjects: ["Calculus", "Biology", "Chemistry", "Physics"],
     gets: [
-      "Bridge modules between school and university",
-      "Problem sets at first-year standard",
+      "Bridge modules between school, college, and university",
+      "Ongoing support in current college and university courses",
+      "Assessment and test preparation at first-year standard",
       "Study systems for heavy course loads",
-      "A classroom that keeps the standard high",
     ],
   },
 ]
@@ -264,6 +354,14 @@ const FAQS = [
     a: "Students from Grade 6 through university preparation who study mathematics and science and learn best in a small classroom with a teacher who knows them. Families register interest first, and placement is by readiness, so a student can join a classroom above or below their school grade when that is the right fit.",
   },
   {
+    q: "Which curricula do you teach?",
+    a: "Choose your curriculum in the selector above: Canada, the United States, the United Kingdom, or IB and Europe. In Canada, the Ontario, Alberta, and British Columbia curricula are taught directly, with other provinces on request, from Grade 6 through college and university courses. Tell us the student's school, course, and curriculum when you register and we will confirm the match before enrolment.",
+  },
+  {
+    q: "Do you prepare students for entrance exams like IMAT, UCAT and MCAT?",
+    a: "Yes, and each exam sits inside its curriculum in the selector above. IMAT preparation for medicine in Italy is our flagship exam track under IB and Europe, taught from lived experience. UCAT sits under United Kingdom and MCAT under United States, both specialist tracks currently registering interest, and GCSE preparation runs subject by subject to the student's exam board. We prepare students thoroughly and honestly, and we never guarantee a score, because no academy can.",
+  },
+  {
     q: "How are classes taught?",
     a: "Live, in small groups capped at 12 students, on a weekly rhythm for each subject. Every class works from academy booklets and interactive modules, and each unit closes with a curriculum-aligned assessment that is marked and returned with feedback. Classroom format and meeting details are confirmed with registered families before enrolment.",
   },
@@ -286,6 +384,11 @@ const FAQS = [
 ]
 
 export default function RoozAcademy() {
+  const [curriculumId, setCurriculumId] = useState<CurriculumId>("canada")
+  const curriculum =
+    CURRICULUM_PANELS.find((panel) => panel.id === curriculumId) ??
+    CURRICULUM_PANELS[0]
+
   return (
     <>
       {/* ============================== HERO ============================== */}
@@ -448,18 +551,134 @@ export default function RoozAcademy() {
         </Container>
       </section>
 
-      {/* ============================== PROGRAMS ============================== */}
-      <section id="programs" className="scroll-mt-24 bg-slate-50 py-20 dark:bg-slate-950">
+      {/* ========================= CURRICULUM SELECTOR ========================= */}
+      <section id="curricula" className="scroll-mt-24 bg-slate-50 py-20 dark:bg-slate-950">
         <Container>
           <Heading
             index="02"
+            eyebrow="Curriculum"
+            text="Find your curriculum"
+          />
+          <p className="mx-auto mt-4 max-w-2xl text-center text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+            Choose your curriculum, and see only what belongs to your family.
+            Teaching follows the exact course, specification, and exam the
+            student is actually in.
+          </p>
+
+          <div
+            role="tablist"
+            aria-label="Choose your curriculum"
+            className="mt-14 flex flex-wrap items-end justify-center gap-x-10 gap-y-4"
+          >
+            {CURRICULUM_PANELS.map((panel) => {
+              const selected = panel.id === curriculumId
+              return (
+                <button
+                  key={panel.id}
+                  type="button"
+                  role="tab"
+                  id={`curriculum-tab-${panel.id}`}
+                  aria-selected={selected}
+                  aria-controls={`curriculum-panel-${panel.id}`}
+                  onClick={() => setCurriculumId(panel.id)}
+                  className={`border-b-2 pb-3 text-sm font-semibold uppercase tracking-[0.2em] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rydn-gold focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-slate-950 ${
+                    selected
+                      ? "border-rydn-gold text-slate-900 dark:text-slate-100"
+                      : "border-transparent text-slate-500 hover:border-rydn-gold/40 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+                  }`}
+                >
+                  {panel.tab}
+                </button>
+              )
+            })}
+          </div>
+
+          <motion.article
+            key={curriculum.id}
+            role="tabpanel"
+            id={`curriculum-panel-${curriculum.id}`}
+            aria-labelledby={`curriculum-tab-${curriculum.id}`}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="mx-auto mt-16 max-w-3xl"
+          >
+            <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-rydn-gold-dark dark:text-rydn-gold-light">
+              {curriculum.eyebrow}
+            </p>
+            <h3 className="font-display mt-4 text-center text-3xl font-semibold leading-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
+              {curriculum.title}
+            </h3>
+            <p className="mx-auto mt-5 max-w-2xl text-center text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+              {curriculum.body}
+            </p>
+
+            <ul className="mt-12">
+              {curriculum.points.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-3 border-t border-rydn-gold/40 py-4 text-left text-slate-700 dark:text-slate-300"
+                >
+                  <CheckCircle2
+                    size={18}
+                    className="mt-0.5 shrink-0 text-rydn-gold-dark dark:text-rydn-gold"
+                    aria-hidden
+                  />
+                  <span className="leading-relaxed">{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-10 border-t border-rydn-gold/40 pt-8 text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-rydn-gold-dark dark:text-rydn-gold-light">
+                Entrance exams
+              </p>
+              <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-400">
+                {curriculum.exams}
+              </p>
+              {curriculum.id === "ib-europe" && (
+                <RouterLink
+                  to="/med"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-rydn-navy transition hover:gap-3 dark:text-rydn-gold-light"
+                >
+                  Explore RooZ Med
+                  <ArrowRight size={16} aria-hidden />
+                </RouterLink>
+              )}
+            </div>
+
+            <div className="mt-12 text-center">
+              <a
+                href="#register"
+                className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-rydn-navy transition hover:gap-3 dark:text-rydn-gold-light"
+              >
+                {curriculum.cta}
+                <ArrowRight size={16} aria-hidden />
+              </a>
+            </div>
+          </motion.article>
+
+          <p className="mx-auto mt-16 max-w-xl text-center text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+            We prepare students thoroughly and honestly. No score is ever
+            guaranteed, because no honest academy can guarantee one.
+          </p>
+        </Container>
+      </section>
+
+      {/* ============================== PROGRAMS ============================== */}
+      <section id="programs" className="scroll-mt-24 bg-white py-20 dark:bg-slate-900">
+        <Container>
+          <Heading
+            index="03"
             eyebrow="Programs"
             text="Four levels. One standard of teaching."
           />
           <p className="mx-auto mt-4 max-w-2xl text-center text-lg leading-relaxed text-slate-600 dark:text-slate-400">
             Students are placed by readiness, so the level is a starting point
-            for the conversation, not a box. Every program runs as a small
-            weekly classroom with academy materials and progress reports.
+            for the conversation, not a box. Every program combines weekly
+            classroom teaching with homework support, assessment and test
+            preparation, and ongoing course support, using academy materials
+            and progress reports home.
           </p>
 
           <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -470,7 +689,7 @@ export default function RoozAcademy() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 viewport={{ once: true }}
-                className="card-ring flex flex-col rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
+                className="card-ring flex flex-col rounded-3xl border border-slate-200 bg-slate-50 p-8 shadow-sm transition hover:shadow-xl dark:border-slate-800 dark:bg-slate-950"
               >
                 <div className="flex items-start justify-between gap-4">
                   <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-rydn-navy to-rydn-navy-deep text-rydn-gold-light shadow-lg">
@@ -526,10 +745,10 @@ export default function RoozAcademy() {
       </section>
 
       {/* ============================== SUBJECTS ============================== */}
-      <section className="bg-white py-20 dark:bg-slate-900">
+      <section className="bg-slate-50 py-20 dark:bg-slate-950">
         <Container>
           <Heading
-            index="03"
+            index="04"
             eyebrow="Subjects"
             text="Five subjects, taught properly."
           />
@@ -547,7 +766,7 @@ export default function RoozAcademy() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 viewport={{ once: true }}
-                className="rounded-3xl border border-slate-200 bg-slate-50 p-6 text-center shadow-sm transition hover:shadow-lg dark:border-slate-800 dark:bg-slate-950"
+                className="rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-sm transition hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
               >
                 <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-rydn-gold/60 bg-rydn-navy text-rydn-gold-light shadow-md dark:bg-rydn-navy-deep">
                   <subject.Icon size={24} aria-hidden />
@@ -572,7 +791,7 @@ export default function RoozAcademy() {
         </div>
         <Container className="relative">
           <Heading
-            index="04"
+            index="05"
             tone="dark"
             eyebrow="Classrooms and teaching"
             text="How an academy week runs."
@@ -654,7 +873,7 @@ export default function RoozAcademy() {
       <section className="bg-slate-50 py-20 dark:bg-slate-950">
         <Container>
           <Heading
-            index="05"
+            index="06"
             eyebrow="Publications and resources"
             text="We publish what we teach."
           />
@@ -746,7 +965,7 @@ export default function RoozAcademy() {
       <section className="bg-white py-20 dark:bg-slate-900">
         <Container>
           <Heading
-            index="06"
+            index="07"
             eyebrow="Admissions"
             text="Joining the academy, in three steps."
           />
@@ -791,7 +1010,7 @@ export default function RoozAcademy() {
       <section className="bg-slate-50 py-20 dark:bg-slate-950">
         <Container>
           <Heading
-            index="07"
+            index="08"
             eyebrow="Questions families ask"
             text="Before you register."
           />
@@ -847,9 +1066,10 @@ export default function RoozAcademy() {
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/80">
               Leave your email and we will write back to arrange a
-              consultation and placement. Registered families hear first when
-              their classroom opens, with schedule and fees confirmed before
-              enrolment.
+              consultation and placement, whether the student studies a
+              Canadian, US, UK, or European curriculum. Registered families
+              hear first when their classroom opens, with schedule and fees
+              confirmed before enrolment.
             </p>
 
             <div className="mx-auto mt-10 w-full max-w-md text-left">
